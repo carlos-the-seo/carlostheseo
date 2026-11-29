@@ -36,6 +36,8 @@
 <meta name="theme-color" content="#0A0A0A">
 <link rel="preload" href="/fonts/archivo-expanded-xb-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/hero-uptrend-desktop.svg" as="image" media="(prefers-reduced-motion: no-preference) and (min-width: 761px)">
+<link rel="preload" href="/assets/hero-uptrend-mobile.svg" as="image" media="(prefers-reduced-motion: no-preference) and (max-width: 760px)">
 <style>html,body{background:#0A0A0A;color:#ECE8E1}body{margin:0;font-family:ui-monospace,Menlo,monospace}.cursor,.curtain,.grain{display:none}</style>
 <link rel="stylesheet" href="/assets/site.v5.css?v=5">
 <script>(function(h){h.className='js';setTimeout(function(){if(!window.__cmReady){h.className='is-ready'}},3500)})(document.documentElement)</script>
@@ -78,12 +80,20 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
+  <!-- Uptrend art. The animated SVG starts its own timeline the moment it first paints, so it's attached only
+       when the intro curtain lifts (html.is-ready); otherwise the climb plays unseen under the curtain.
+       Reduced-motion visitors get the static final frame straight away from the first two sources. -->
   <picture class="hero__art" aria-hidden="true">
     <source media="(prefers-reduced-motion: reduce) and (max-width: 760px)" srcset="/assets/hero-uptrend-mobile-static.webp">
     <source media="(prefers-reduced-motion: reduce)" srcset="/assets/hero-uptrend-desktop-static.webp">
-    <source media="(max-width: 760px)" srcset="/assets/hero-uptrend-mobile.svg">
-    <img src="/assets/hero-uptrend-desktop.svg" alt="" width="1440" height="1111" fetchpriority="high" decoding="async">
+    <source media="(max-width: 760px)" data-srcset="/assets/hero-uptrend-mobile.svg">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/hero-uptrend-desktop.svg" alt="" width="1440" height="1111" decoding="async">
   </picture>
+  <noscript><picture class="hero__art" aria-hidden="true"><source media="(max-width: 760px)" srcset="/assets/hero-uptrend-mobile-static.webp"><img src="/assets/hero-uptrend-desktop-static.webp" alt="" width="1440" height="1111"></picture></noscript>
+  <script>(function(){var r=document.documentElement,a=document.querySelector('.hero__art');if(!a)return;var done=false;
+    function play(){if(done)return;done=true;a.querySelectorAll('source[data-srcset]').forEach(function(s){s.srcset=s.getAttribute('data-srcset')});var i=a.querySelector('img');i.src=i.getAttribute('data-src')}
+    function check(){if(r.classList.contains('is-ready')){setTimeout(play,450);return true}return false}
+    if(!check()){var mo=new MutationObserver(function(){if(check())mo.disconnect()});mo.observe(r,{attributes:true,attributeFilter:['class']})}})();</script>
   <div class="hero__fx" aria-hidden="true">
     <div class="hero__spot"></div>
     <div class="hero__lines"></div>
