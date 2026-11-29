@@ -126,12 +126,12 @@ const [featured, ...rest] = allPosts;
       {rest.length > 0 && (
         <section class="px-6 py-12 pb-24">
           <div class="max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#262626]" id="post-grid">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="post-grid">
               {rest.map((post, i) => (
                 <a
                   href={`/blog/${post.id}`}
                   data-post-tags={post.data.tags.join(',')}
-                  class="post-item group bg-[#0A0A0A] p-7 hover:bg-[#141414] transition-colors"
+                  class="post-item group bg-[#0A0A0A] border border-[#262626] rounded-xl p-7 hover:bg-[#141414] hover:border-[#8A8A8A] transition-colors"
                 >
                   <div class="flex items-start justify-between mb-5">
                     <div class="flex flex-wrap gap-2">
