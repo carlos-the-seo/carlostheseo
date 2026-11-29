@@ -22,7 +22,7 @@ const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
 
 declare const __OG_BLOG_SLUGS__: string[];
 // Per-post social image. Order: `ogImage` frontmatter (set in Pages CMS) >
-// /assets/og/blog/<slug>.jpg (made with scripts/og/new-post-og.sh) > the site default.
+// /assets/og/blog/<slug>.jpg (made with scripts/og/render_post_og.py) > the site default.
 const SITE = 'https://carlosmorones.com';
 const renderedOg = `/assets/og/blog/${post.id}.jpg`;
 const ogImage = post.data.ogImage

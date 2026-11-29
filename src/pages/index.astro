@@ -1,6 +1,10 @@
 ---
 // Nov 2026 redesign. Standalone page (own CSS/JS in /public/assets), not wrapped in Layout.
 import home from '../home/home.html?raw';
-const doc = home.replace(/^<!doctype html>\s*/i, '');
+import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from '../site.config';
+const doc = home
+  .replace(/^<!doctype html>\s*/i, '')
+  .replaceAll('__DEFAULT_OG_IMAGE_ALT__', DEFAULT_OG_IMAGE_ALT)
+  .replaceAll('__DEFAULT_OG_IMAGE__', DEFAULT_OG_IMAGE);
 ---
 <Fragment set:html={doc} />

@@ -1,20 +1,42 @@
-# Blog social cards (CM Veloz)
+# Blog-post OG cards (carlosmorones.com, CM Veloz brand)
 
-Each post's share image lives at `public/assets/og/blog/<slug>.jpg` (1200x630). `src/pages/blog/[slug].astro` picks the image in this order:
+Makes the 1200x630 social card for a blog post: grainy black background, small uptrend in the top-right corner, CM mark, "NOTES" label, a red accent bar, the post title in Archivo Expanded ExtraBold Italic caps (sized automatically to fit up to 4 lines), the date / read time, and carlosmorones.com.
 
-1. `ogImage` in the post's frontmatter (the "Social share image" field in Pages CMS)
-2. `public/assets/og/blog/<slug>.jpg`, if it exists
-3. The site default, `/assets/og-carlos-v2.jpg`
+Drop this folder into the repo as `scripts/og/`.
 
-So a post published from Pages CMS never ends up with a broken image. Until a card is rendered for it, it uses the default.
-
-## New post
-
-```bash
-scripts/og/new-post-og.sh <slug> "<Post title>" "<Mon D, YYYY / N min>"
-# e.g. scripts/og/new-post-og.sh my-new-post "My new post" "Dec 4, 2026 / 7 min"
+```
+scripts/og/
+  render_post_og.py
+  fonts/   Archivo-ExpandedExtraBoldItalic.ttf, IBMPlexMono-Medium.ttf (+ OFL licenses)
+  assets/  og-post-bg.jpg (background, 1200x630), cm-mark.svg (CM monogram)
 ```
 
-Commit the new jpg. The title is drawn as outlined vector paths (Archivo Expanded ExtraBold Italic), never live text.
+## Setup
+```
+pip install fonttools uharfbuzz pillow cairosvg
+```
+`cairosvg` is only used when `rsvg-convert` (librsvg) isn't installed.
 
-`render_post_og_v2.py` is Brand Designer's renderer. It needs the brand asset source (`build_v2.py`, `uptrend.py`, `build_site_assets.py` and the brand kit's lettering scripts) at `$BRAND_SRC` (default `/workspace/brand-design/2026-11-29-site-assets/source`). It also needs python3 with Pillow, numpy, shapely, fonttools and uharfbuzz, plus `rsvg-convert`. It does not run in Workers Builds. Run it locally or ask Brand Designer.
+## Use
+```
+python3 scripts/og/render_post_og.py \
+  --title "How I Monitor 24 SEO Clients Daily Without a Team" \
+  --meta "May 10, 2026 / 8 min" \
+  --out public/assets/og/blog/how-i-monitor-24-seo-clients-daily.jpg
+```
+- Use the post's frontmatter `title` and the date / readingTime as the site shows them ("MMM D, YYYY / N min").
+- Output is JPG at quality 88 by default (about 280 KB). PNG works too, but it's about 880 KB because of the grain.
+- `--svg card.svg` also saves the text layer as outlined vectors.
+- A title that won't fit in 4 lines at 36 px stops with an error, so shorten it rather than shrinking it further.
+- Then pass it to the layout: `ogImage={\`https://carlosmorones.com/assets/og/blog/${post.id}.jpg\`}`.
+
+## Rules (from the brand kit)
+Don't change the colours (Black #0A0A0A, Bone #ECE8E1, Steel #8A8A8A, one Signal Red #E5341D bar), the fonts, or the CM mark. Text is always converted to outlines, so the output never depends on system fonts.
+
+## How the site picks a post's share image
+`src/pages/blog/[slug].astro` uses, in order:
+1. `ogImage` in the post's frontmatter (the "Social share image" field in Pages CMS)
+2. `public/assets/og/blog/<slug>.jpg`, if it exists (the card this script makes)
+3. The site default, set in `src/site.config.ts` (`DEFAULT_OG_IMAGE`)
+
+So a post published from Pages CMS never ends up with a broken image; until a card is rendered for it, it uses the default.
