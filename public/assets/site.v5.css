@@ -106,7 +106,7 @@ svg .fill{fill:currentColor;stroke:none}
 .hero__lines{position:absolute;inset:0;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc((100% - 2 * var(--pad)) / 6) 100%;background-position:var(--pad) 0;mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);opacity:.5}
 .hero__meta{display:flex;justify-content:space-between;gap:16px;font:400 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);max-width:1440px;width:100%;margin:0 auto;padding-bottom:2vh;border-bottom:1px solid var(--line)}
 .hero__meta p{margin:0}
-.hero__title{position:relative;margin:0;align-self:start;font:italic 800 min(calc((100vw - 2 * var(--pad)) / 11.2),120px)/.98 var(--disp);text-transform:uppercase;letter-spacing:0;text-align:center;padding:6vh 0 0}
+.hero__title{position:relative;margin:0;align-self:start;font:italic 800 min(calc((100vw - 2 * var(--pad)) / 13.8),112px)/.98 var(--disp);text-transform:uppercase;letter-spacing:0;text-align:center;padding:6vh 0 0}
 .hero__line{display:block;white-space:nowrap}
 .hero__line--a{position:relative;z-index:1;color:var(--ink);transform:translateX(calc(var(--hp,0) * -9vw))}
 .hero__line--b{position:relative;z-index:3;color:transparent;-webkit-text-stroke:2px var(--bone);transform:translateX(calc(var(--hp,0) * 9vw))}
@@ -368,9 +368,9 @@ section{position:relative}
   .nav__cta{display:none}
   .burger{display:block}
   .hero{padding-top:96px}
-  .hero__title{font-size:calc((100vw - 2 * var(--pad)) / 11.2);padding:5vh 0 0;align-self:start}
+  .hero__title{font-size:calc((100vw - 2 * var(--pad)) / 13.8);padding:5vh 0 0;align-self:start}
   .hero{--pw:min(86vw,460px);min-height:0;padding-bottom:28px}
-  .hero__portrait{margin:-13vw auto 0;transform:translateY(calc(var(--hp,0) * 8%))}
+  .hero__portrait{margin:-3vw auto 0;transform:translateY(calc(var(--hp,0) * 8%))}
   .hero__portrait img{-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%);mask-image:linear-gradient(to bottom,#000 62%,transparent 96%)}
   .hero__foot{grid-template-columns:1fr;gap:12px;margin-top:-16vw;isolation:isolate}
   .hero__foot::before{content:"";position:absolute;inset:-36px calc(var(--pad) * -1) -28px;z-index:-1;background:linear-gradient(to bottom,rgba(10,10,10,0),rgba(10,10,10,.86) 44px);pointer-events:none}
