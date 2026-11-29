@@ -14,7 +14,9 @@ Personal website for Carlos Morones, SEO + AI Consultant. Built with Astro + Tai
 ## Brand
 - **Positioning:** SEO operator who builds systems, not just reports
 - **Voice:** Direct, builder energy, specific tools named, no buzzwords
-- **Palette:** Dark (#08080f bg), surface (#0f0f1a), orange accent (#f97316)
+- **Palette (CM Veloz kit, Nov 2026):** Black #0A0A0A (bg), Graphite #262626 (panels/borders), Steel #8A8A8A (secondary text, 14px+ on dark only, never on Bone or Graphite), Bone #ECE8E1 (text, buttons, light sections), Signal Red #E5341D (rare accent only: live dot, one underline, one bar; never text or the logo)
+- **Type:** Archivo Expanded ExtraBold Italic, all caps (headlines); IBM Plex Mono 400/500 (body, labels). Self-hosted in `public/fonts/`, no Google Fonts
+- **Social cards:** see `scripts/og/README.md`
 - **Tone:** High trust, high expectation — writes for people who already know SEO
 
 ## Site Structure

@@ -15,9 +15,10 @@
     });
     el.querySelectorAll('.ch').forEach(function(c,i){c.style.transitionDelay=(i*28)+'ms'});
   }
+  var bOff=0;
   d.querySelectorAll('[data-split]').forEach(function(el,idx){
     splitChars(el);
-    if(el.classList.contains('hero__line--b')) el.querySelectorAll('.ch').forEach(function(c,i){c.style.transitionDelay=(180+i*28)+'ms'});
+    if(el.classList.contains('hero__line--b')){var cs=el.querySelectorAll('.ch');cs.forEach(function(c,i){c.style.transitionDelay=(180+(bOff+i)*28)+'ms'});bOff+=cs.length+1}
   });
   function splitWords(el){
     var walk=function(node){

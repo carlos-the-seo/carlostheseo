@@ -1,13 +1,45 @@
 @import "tailwindcss";
+/* Unused pre-redesign components (kept for reference, not rendered). Skip them so their old orange utilities stay out of the CSS. */
+@source not "../components/ContactForm.tsx";
+@source not "../components/ServicesPanel.tsx";
+@source not "../components/ServicesPanel.astro";
+
+/* CM Veloz fonts (self-hosted, SIL OFL 1.1: /fonts/OFL-*.txt).
+   The fallback faces are metric-matched so the swap doesn't shift layout. */
+@font-face { font-family: 'Archivo XB Italic'; src: url('/fonts/archivo-expanded-xb-italic.woff2') format('woff2'); font-weight: 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Archivo XB Fallback'; src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Liberation Sans Bold Italic'), local('LiberationSans-BoldItalic'); font-weight: 800; font-style: italic; size-adjust: 130%; ascent-override: 67.5%; descent-override: 16.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Plex Mono Fallback'; src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono'), local('LiberationMono'), local('DejaVu Sans Mono'); size-adjust: 100%; ascent-override: 102.5%; descent-override: 27.5%; line-gap-override: 0%; }
+
+/* CM Veloz kit: Black #0A0A0A, Graphite #262626, Steel #8A8A8A, Bone #ECE8E1, Signal Red #E5341D (rare accent only) */
+@theme {
+  --font-sans: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, Menlo, monospace;
+  --font-mono: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, Menlo, monospace;
+  --font-display: 'Archivo XB Italic', 'Archivo XB Fallback', Impact, sans-serif;
+}
 
 html, body {
-  background-color: #08080f;
-  color: #e2e8f0;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #0A0A0A;
+  color: #ECE8E1;
+  font-family: var(--font-mono);
   scroll-behavior: smooth;
+  font-synthesis: none;
 }
 
 ::selection {
-  background-color: #f97316;
-  color: #fff;
+  background-color: #ECE8E1;
+  color: #0A0A0A;
 }
+
+:focus-visible { outline: 2px solid #ECE8E1; outline-offset: 3px; }
+
+/* Headline style: Archivo Expanded ExtraBold Italic, all caps, tracking 0, tight leading */
+.veloz-display, .blog-serif {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.blog-mono { font-family: var(--font-mono); }
