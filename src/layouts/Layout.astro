@@ -7,12 +7,16 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
 }
 
 const {
   title,
   description = 'SEO systems and AI pipelines built for businesses that want results, not reports.',
-  ogImage = 'https://carlosmorones.com/assets/og-carlos.jpg',
+  ogImage = 'https://carlosmorones.com/assets/og-carlos-v2.jpg',
+  ogImageAlt = 'Carlos Morones: Easy to find. Easy to trust.',
+  ogType = 'website',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, 'https://carlosmorones.com');
@@ -24,33 +28,35 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://carlosmorones.com');
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <link rel="preload" href="/fonts/archivo-expanded-xb-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
 
     <title>{title} | Carlos Morones — SEO + AI Consultant</title>
     <meta name="description" content={description} />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Carlos Morones" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5BHLJGGER4"></script>
@@ -62,7 +68,7 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://carlosmorones.com');
     </script>
   
 </head>
-  <body class="min-h-screen flex flex-col antialiased bg-[#08080f] text-[#e2e8f0]">
+  <body class="min-h-screen flex flex-col antialiased bg-[#0A0A0A] text-[#ECE8E1]">
     <Nav />
     <main class="flex-1">
       <slot />

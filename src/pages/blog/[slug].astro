@@ -20,6 +20,17 @@ function formatDate(date: Date) {
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
+declare const __OG_BLOG_SLUGS__: string[];
+// Per-post social image. Order: `ogImage` frontmatter (set in Pages CMS) >
+// /assets/og/blog/<slug>.jpg (made with scripts/og/new-post-og.sh) > the site default.
+const SITE = 'https://carlosmorones.com';
+const renderedOg = `/assets/og/blog/${post.id}.jpg`;
+const ogImage = post.data.ogImage
+  ? new URL(post.data.ogImage, SITE).href
+  : __OG_BLOG_SLUGS__.includes(post.id)
+    ? `${SITE}${renderedOg}`
+    : undefined;
+
 const currentIndex = allPosts.findIndex(p => p.id === post.id);
 const nextPost = allPosts[currentIndex + 1] ?? null;
 const prevPost = allPosts[currentIndex - 1] ?? null;
@@ -28,11 +39,10 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
 <Layout
   title={post.data.title}
   description={post.data.description}
+  ogImage={ogImage}
+  ogImageAlt={post.data.title}
+  ogType="article"
 >
-  <!-- Load editorial fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <!-- Article schema -->
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -55,11 +65,11 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
 
   <main>
     <!-- Post header -->
-    <header class="pt-36 pb-12 px-6 border-b border-[#1e1e30]">
+    <header class="pt-36 pb-12 px-6 border-b border-[#262626]">
       <div class="max-w-3xl mx-auto">
 
         <!-- Back link -->
-        <a href="/blog" class="inline-flex items-center gap-2 blog-mono text-[11px] text-[#334155] hover:text-[#f97316] transition-colors mb-10 group">
+        <a href="/blog" class="inline-flex items-center gap-2 blog-mono text-[11px] text-[#8A8A8A] hover:text-[#ECE8E1] transition-colors mb-10 group">
           <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5" class="group-hover:-translate-x-0.5 transition-transform">
             <path d="M12 7H2M6 3L2 7l4 4" />
           </svg>
@@ -69,36 +79,40 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
         <!-- Tags -->
         <div class="flex items-center gap-2 mb-6">
           {post.data.tags.map(tag => (
-            <span class="blog-mono text-[10px] text-[#f97316] uppercase tracking-[0.15em] border border-[#f97316]/30 px-2 py-0.5 rounded">{tag}</span>
+            <span class="blog-mono text-[10px] text-[#ECE8E1] uppercase tracking-[0.15em] border border-[#8A8A8A]/60 px-2 py-0.5 rounded">{tag}</span>
           ))}
         </div>
 
         <!-- Title -->
-        <h1 class="blog-serif text-4xl md:text-6xl font-bold text-white leading-[1.05] tracking-tight mb-6">
+        <h1 class="blog-serif text-[30px] md:text-[46px] text-[#ECE8E1] leading-[1.02] mb-6">
           {post.data.title}
         </h1>
+        <span class="block w-16 h-[6px] bg-[#E5341D] mb-8" aria-hidden="true"></span>
 
         <!-- Description -->
-        <p class="text-[#64748b] text-lg leading-relaxed mb-10 max-w-2xl">
+        <p class="text-[#8A8A8A] text-lg leading-relaxed mb-10 max-w-2xl">
           {post.data.description}
         </p>
 
         <!-- Meta row -->
-        <div class="flex items-center gap-6 pt-6 border-t border-[#1e1e30]">
+        <div class="flex items-center gap-6 pt-6 border-t border-[#262626]">
           <div class="flex items-center gap-3">
             <img
-              src="/carlos-headshot.jpeg"
+              src="/assets/carlos-avatar-96.webp"
+              srcset="/assets/carlos-avatar-96.webp 1x, /assets/carlos-avatar-192.webp 2x"
+              width="32"
+              height="32"
               alt="Carlos Morones"
-              class="w-8 h-8 rounded-full object-cover grayscale opacity-80"
+              class="w-8 h-8 rounded-full object-cover"
             />
-            <span class="blog-mono text-xs text-[#475569]">Carlos Morones</span>
+            <span class="blog-mono text-xs text-[#8A8A8A]">Carlos Morones</span>
           </div>
-          <span class="text-[#1e1e30]">·</span>
-          <span class="blog-mono text-xs text-[#475569]">{formatDate(post.data.date)}</span>
+          <span class="text-[#8A8A8A]">·</span>
+          <span class="blog-mono text-xs text-[#8A8A8A]">{formatDate(post.data.date)}</span>
           {post.data.readingTime && (
             <>
-              <span class="text-[#1e1e30]">·</span>
-              <span class="blog-mono text-xs text-[#475569]">{post.data.readingTime}</span>
+              <span class="text-[#8A8A8A]">·</span>
+              <span class="blog-mono text-xs text-[#8A8A8A]">{post.data.readingTime}</span>
             </>
           )}
         </div>
@@ -115,17 +129,17 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
     </section>
 
     <!-- CTA -->
-    <section class="px-6 py-14 border-t border-[#1e1e30]">
+    <section class="px-6 py-14 border-t border-[#262626]">
       <div class="max-w-3xl mx-auto">
-        <div class="bg-[#0f0f1a] border border-[#1e1e30] rounded-2xl p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="bg-[#141414] border border-[#262626] rounded-2xl p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <p class="blog-mono text-[10px] text-[#f97316] uppercase tracking-[0.2em] mb-2">Work with Carlos</p>
-            <p class="blog-serif text-2xl font-semibold text-white leading-snug">Want this infrastructure<br class="hidden md:block" /> for your business?</p>
-            <p class="text-[#475569] text-sm mt-2">Structured data, monitoring, content pipelines — done and maintained for you.</p>
+            <p class="blog-mono text-[10px] text-[#ECE8E1] uppercase tracking-[0.2em] mb-2">Work with Carlos</p>
+            <p class="blog-serif text-xl md:text-2xl text-[#ECE8E1] leading-[1.05]">Want this infrastructure<br class="hidden md:block" /> for your business?</p>
+            <p class="text-[#8A8A8A] text-sm mt-2">Structured data, monitoring, content pipelines — done and maintained for you.</p>
           </div>
           <a
             href="/#contact"
-            class="shrink-0 inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-white text-sm font-semibold px-6 py-3 rounded-lg transition-colors"
+            class="shrink-0 inline-flex items-center gap-2 bg-[#ECE8E1] hover:bg-[#8A8A8A] text-[#0A0A0A] text-sm font-semibold px-6 py-3 rounded-lg transition-colors"
           >
             Get in touch
             <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -138,35 +152,35 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
 
     <!-- Prev / Next navigation -->
     {(prevPost || nextPost) && (
-      <section class="px-6 pb-24 border-t border-[#1e1e30]">
-        <div class="max-w-3xl mx-auto pt-10 grid grid-cols-1 md:grid-cols-2 gap-px bg-[#1e1e30]">
+      <section class="px-6 pb-24 border-t border-[#262626]">
+        <div class="max-w-3xl mx-auto pt-10 grid grid-cols-1 md:grid-cols-2 gap-px bg-[#262626]">
           {prevPost ? (
-            <a href={`/blog/${prevPost.id}`} class="group bg-[#08080f] hover:bg-[#0f0f1a] transition-colors p-7">
-              <p class="blog-mono text-[10px] text-[#334155] uppercase tracking-wider mb-3 flex items-center gap-2">
+            <a href={`/blog/${prevPost.id}`} class="group bg-[#0A0A0A] hover:bg-[#141414] transition-colors p-7">
+              <p class="blog-mono text-[10px] text-[#8A8A8A] uppercase tracking-wider mb-3 flex items-center gap-2">
                 <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5">
                   <path d="M12 7H2M6 3L2 7l4 4" />
                 </svg>
                 Previous
               </p>
-              <p class="blog-serif text-lg font-semibold text-[#64748b] group-hover:text-white transition-colors leading-snug">
+              <p class="blog-serif text-base text-[#8A8A8A] group-hover:text-[#ECE8E1] transition-colors leading-[1.1]">
                 {prevPost.data.title}
               </p>
             </a>
-          ) : <div class="bg-[#08080f]" />}
+          ) : <div class="bg-[#0A0A0A]" />}
 
           {nextPost ? (
-            <a href={`/blog/${nextPost.id}`} class="group bg-[#08080f] hover:bg-[#0f0f1a] transition-colors p-7 text-right">
-              <p class="blog-mono text-[10px] text-[#334155] uppercase tracking-wider mb-3 flex items-center justify-end gap-2">
+            <a href={`/blog/${nextPost.id}`} class="group bg-[#0A0A0A] hover:bg-[#141414] transition-colors p-7 text-right">
+              <p class="blog-mono text-[10px] text-[#8A8A8A] uppercase tracking-wider mb-3 flex items-center justify-end gap-2">
                 Next
                 <svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.5">
                   <path d="M2 7h10M8 3l4 4-4 4" />
                 </svg>
               </p>
-              <p class="blog-serif text-lg font-semibold text-[#64748b] group-hover:text-white transition-colors leading-snug">
+              <p class="blog-serif text-base text-[#8A8A8A] group-hover:text-[#ECE8E1] transition-colors leading-[1.1]">
                 {nextPost.data.title}
               </p>
             </a>
-          ) : <div class="bg-[#08080f]" />}
+          ) : <div class="bg-[#0A0A0A]" />}
         </div>
       </section>
     )}
@@ -174,30 +188,30 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
 </Layout>
 
 <style>
-  .blog-serif { font-family: 'Fraunces', Georgia, serif; }
-  .blog-mono  { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
 </style>
 
 <!-- Prose styles must be global — <Content /> rendered markdown has no Astro scope attr -->
 <style is:global>
   /* ── Prose styles for markdown content ─────────────────────── */
   .prose-post {
-    color: #94a3b8;
-    font-size: 1.0625rem;
-    line-height: 1.85;
+    color: #ECE8E1;
+    font-size: 1rem;
+    line-height: 1.8;
   }
 
   /* H2 — major section breaks */
   .prose-post h2 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: 1.875rem;
-    font-weight: 700;
-    color: #f8fafc;
+    font-family: var(--font-display);
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: 1.625rem;
+    font-weight: 800;
+    color: #ECE8E1;
     line-height: 1.15;
     margin-top: 3.5rem;
     margin-bottom: 1rem;
     padding-top: 2.5rem;
-    border-top: 1px solid #1e1e30;
+    border-top: 1px solid #262626;
     letter-spacing: -0.01em;
   }
 
@@ -210,10 +224,12 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
 
   /* H3 — sub-sections */
   .prose-post h3 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: #e2e8f0;
+    font-family: var(--font-display);
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: #ECE8E1;
     margin-top: 2.25rem;
     margin-bottom: 0.625rem;
     letter-spacing: -0.005em;
@@ -221,10 +237,10 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
 
   /* H4 — fine-grained labels */
   .prose-post h4 {
-    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 500;
-    color: #f97316;
+    color: #8A8A8A;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     margin-top: 1.75rem;
@@ -236,25 +252,26 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
   }
 
   .prose-post strong {
-    color: #e2e8f0;
-    font-weight: 600;
+    color: #ECE8E1;
+    font-weight: 500;
   }
 
   .prose-post em {
-    color: #cbd5e1;
-    font-style: italic;
+    color: #ECE8E1;
+    font-style: normal;
+    font-weight: 500;
   }
 
   .prose-post a {
-    color: #f97316;
+    color: #ECE8E1;
     text-decoration: underline;
-    text-decoration-color: rgba(249, 115, 22, 0.35);
+    text-decoration-color: rgba(138, 138, 138, 0.8);
     text-underline-offset: 3px;
     transition: color 0.15s, text-decoration-color 0.15s;
   }
   .prose-post a:hover {
-    color: #fb923c;
-    text-decoration-color: rgba(251, 146, 60, 0.5);
+    color: #ECE8E1;
+    text-decoration-color: rgba(236, 232, 225, 0.9);
   }
 
   /* Lists */
@@ -270,7 +287,7 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
     position: relative;
     padding-left: 1.625rem;
     margin-bottom: 0.5rem;
-    color: #94a3b8;
+    color: #ECE8E1;
   }
 
   /* Bullet: orange dash */
@@ -278,8 +295,8 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
     content: '—';
     position: absolute;
     left: 0;
-    color: #f97316;
-    font-family: 'IBM Plex Mono', monospace;
+    color: #8A8A8A;
+    font-family: var(--font-mono);
     font-size: 0.8em;
     top: 0.1em;
   }
@@ -295,8 +312,8 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
     content: counter(list-counter, decimal-leading-zero);
     position: absolute;
     left: 0;
-    color: #f97316;
-    font-family: 'IBM Plex Mono', monospace;
+    color: #8A8A8A;
+    font-family: var(--font-mono);
     font-size: 0.7rem;
     font-weight: 500;
     top: 0.25em;
@@ -310,21 +327,20 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
   }
 
   .prose-post blockquote {
-    border-left: 2px solid #f97316;
+    border-left: 2px solid #8A8A8A;
     padding: 0.25rem 0 0.25rem 1.5rem;
     margin: 2rem 0;
-    color: #64748b;
-    font-style: italic;
-    font-size: 1.05rem;
+    color: #ECE8E1;
+    font-size: 1rem;
   }
 
   /* Inline code */
   .prose-post :not(pre) > code {
-    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-family: var(--font-mono);
     font-size: 0.82em;
-    background: #0f0f1a;
-    border: 1px solid #1e1e30;
-    color: #fb923c;
+    background: #141414;
+    border: 1px solid #262626;
+    color: #ECE8E1;
     padding: 0.15em 0.45em;
     border-radius: 4px;
     white-space: nowrap;
@@ -332,8 +348,8 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
 
   /* Code blocks */
   .prose-post pre {
-    background: #0a0a14;
-    border: 1px solid #1e1e30;
+    background: #141414;
+    border: 1px solid #262626;
     border-radius: 10px;
     padding: 1.375rem 1.625rem;
     overflow-x: auto;
@@ -346,7 +362,7 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
     display: block;
     width: 36px;
     height: 3px;
-    background: #f97316;
+    background: #8A8A8A;
     border-radius: 2px;
     margin-bottom: 1rem;
     opacity: 0.6;
@@ -356,7 +372,7 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
     background: none;
     border: none;
     padding: 0;
-    color: #8892a4;
+    color: #ECE8E1;
     font-size: 0.875rem;
     line-height: 1.7;
     white-space: pre;
@@ -364,7 +380,7 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
 
   .prose-post hr {
     border: none;
-    border-top: 1px solid #1e1e30;
+    border-top: 1px solid #262626;
     margin: 3rem 0;
   }
 
@@ -372,6 +388,6 @@ const prevPost = allPosts[currentIndex - 1] ?? null;
   .prose-post > p:first-of-type {
     font-size: 1.125rem;
     line-height: 1.8;
-    color: #cbd5e1;
+    color: #ECE8E1;
   }
 </style>

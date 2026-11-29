@@ -11,12 +11,19 @@
 <meta property="og:site_name" content="Carlos Morones">
 <meta property="og:title" content="Carlos Morones | Websites, SEO and AI Consulting | Temecula, CA">
 <meta property="og:description" content="I'm Carlos Morones. I design websites, get them ranking on Google, and set up AI systems for businesses in Southern California and remote.">
-<meta property="og:image" content="https://carlosmorones.com/assets/og-carlos.jpg">
+<meta property="og:image" content="https://carlosmorones.com/assets/og-carlos-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carlos Morones: Easy to find. Easy to trust.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Carlos Morones | Websites, SEO and AI Consulting | Temecula, CA">
 <meta name="twitter:description" content="I'm Carlos Morones. I design websites, get them ranking on Google, and set up AI systems for businesses in Southern California and remote.">
-<meta name="twitter:image" content="https://carlosmorones.com/assets/og-carlos.jpg">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="twitter:image" content="https://carlosmorones.com/assets/og-carlos-v2.jpg">
+<meta name="twitter:image:alt" content="Carlos Morones: Easy to find. Easy to trust.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Carlos Morones","url":"https://carlosmorones.com/","jobTitle":"Websites, SEO and AI Consultant","email":"mailto:seo@carlosmorones.com","address":{"@type":"PostalAddress","addressLocality":"Temecula","addressRegion":"CA","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/carlos-morones/","https://www.instagram.com/carlostheseo/"]}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5BHLJGGER4"></script>
@@ -26,13 +33,11 @@
   gtag('js', new Date());
   gtag('config', 'G-5BHLJGGER4');
 </script>
-<meta name="theme-color" content="#0b0b0a">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>html,body{background:#0b0b0a;color:#f3efe7}body{margin:0;font-family:system-ui,-apple-system,sans-serif}.cursor,.curtain,.grain{display:none}</style>
-<link rel="stylesheet" href="/assets/site.v4.css?v=4">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preload" href="/fonts/archivo-expanded-xb-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>html,body{background:#0A0A0A;color:#ECE8E1}body{margin:0;font-family:ui-monospace,Menlo,monospace}.cursor,.curtain,.grain{display:none}</style>
+<link rel="stylesheet" href="/assets/site.v5.css?v=5">
 <script>(function(h){h.className='js';setTimeout(function(){if(!window.__cmReady){h.className='is-ready'}},3500)})(document.documentElement)</script>
 </head>
 <body>
@@ -47,7 +52,7 @@
 <header class="nav">
   <div class="nav__in">
     <a href="#top" class="brand" aria-label="Carlos Morones, back to top">
-      <span class="brand__mark">CM</span>
+      <img class="brand__mark" src="/assets/cm-nav-tile-38.svg" width="38" height="38" alt="">
       <span class="brand__name">Carlos Morones</span>
     </a>
     <nav class="nav__links" aria-label="Main">
@@ -73,9 +78,13 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
+  <picture class="hero__art" aria-hidden="true">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 760px)" srcset="/assets/hero-uptrend-mobile-static.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="/assets/hero-uptrend-desktop-static.webp">
+    <source media="(max-width: 760px)" srcset="/assets/hero-uptrend-mobile.svg">
+    <img src="/assets/hero-uptrend-desktop.svg" alt="" width="1440" height="1111" fetchpriority="high" decoding="async">
+  </picture>
   <div class="hero__fx" aria-hidden="true">
-    <div class="hero__glow"></div>
-    <div class="hero__sweep"></div>
     <div class="hero__spot"></div>
     <div class="hero__lines"></div>
   </div>
@@ -118,18 +127,18 @@
 <div class="marquee" aria-hidden="true">
   <div class="marquee__row" data-dir="-1">
     <div class="marquee__track">
-      <span>Web design</span><svg viewBox="0 0 40 40"><path d="M20 2v36M2 20h36M7.3 7.3l25.4 25.4M32.7 7.3L7.3 32.7"/></svg>
-      <span class="o">Local SEO</span><svg viewBox="0 0 40 40"><path d="M20 2v36M2 20h36M7.3 7.3l25.4 25.4M32.7 7.3L7.3 32.7"/></svg>
-      <span>Technical SEO</span><svg viewBox="0 0 40 40"><path d="M20 2v36M2 20h36M7.3 7.3l25.4 25.4M32.7 7.3L7.3 32.7"/></svg>
-      <span class="o">Schema</span><svg viewBox="0 0 40 40"><path d="M20 2v36M2 20h36M7.3 7.3l25.4 25.4M32.7 7.3L7.3 32.7"/></svg>
+      <span>Web design</span><svg viewBox="0 0 40 40"><polygon points="20.00,3.00 24.44,14.88 37.12,15.44 27.19,23.34 30.58,35.56 20.00,28.56 9.42,35.56 12.81,23.34 2.88,15.44 15.56,14.88"/></svg>
+      <span class="o">Local SEO</span><svg viewBox="0 0 40 40"><polygon points="20.00,3.00 24.44,14.88 37.12,15.44 27.19,23.34 30.58,35.56 20.00,28.56 9.42,35.56 12.81,23.34 2.88,15.44 15.56,14.88"/></svg>
+      <span>Technical SEO</span><svg viewBox="0 0 40 40"><polygon points="20.00,3.00 24.44,14.88 37.12,15.44 27.19,23.34 30.58,35.56 20.00,28.56 9.42,35.56 12.81,23.34 2.88,15.44 15.56,14.88"/></svg>
+      <span class="o">Schema</span><svg viewBox="0 0 40 40"><polygon points="20.00,3.00 24.44,14.88 37.12,15.44 27.19,23.34 30.58,35.56 20.00,28.56 9.42,35.56 12.81,23.34 2.88,15.44 15.56,14.88"/></svg>
     </div>
   </div>
   <div class="marquee__row marquee__row--alt" data-dir="1">
     <div class="marquee__track">
-      <span class="o">AI workflows</span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9"/></svg>
-      <span>Content systems</span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9"/></svg>
-      <span class="o">Google Business Profile</span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9"/></svg>
-      <span>Monitoring</span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9"/></svg>
+      <span class="o">AI workflows</span><svg viewBox="0 0 40 40"><polygon points="20.00,3.00 24.44,14.88 37.12,15.44 27.19,23.34 30.58,35.56 20.00,28.56 9.42,35.56 12.81,23.34 2.88,15.44 15.56,14.88"/></svg>
+      <span>Content systems</span><svg viewBox="0 0 40 40"><polygon points="20.00,3.00 24.44,14.88 37.12,15.44 27.19,23.34 30.58,35.56 20.00,28.56 9.42,35.56 12.81,23.34 2.88,15.44 15.56,14.88"/></svg>
+      <span class="o">Google Business Profile</span><svg viewBox="0 0 40 40"><polygon points="20.00,3.00 24.44,14.88 37.12,15.44 27.19,23.34 30.58,35.56 20.00,28.56 9.42,35.56 12.81,23.34 2.88,15.44 15.56,14.88"/></svg>
+      <span>Monitoring</span><svg viewBox="0 0 40 40"><polygon points="20.00,3.00 24.44,14.88 37.12,15.44 27.19,23.34 30.58,35.56 20.00,28.56 9.42,35.56 12.81,23.34 2.88,15.44 15.56,14.88"/></svg>
     </div>
   </div>
 </div>
@@ -392,7 +401,7 @@
       <p>Websites, SEO, and AI consulting. Temecula, California.</p>
       <a href="#top" class="link">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
     </div>
-    <p class="foot__word" aria-hidden="true">Carlos Morones</p>
+    <img class="foot__word" src="/assets/cm-footer-wordmark-light.svg" width="1479" height="152" alt="" aria-hidden="true" loading="lazy">
     <div class="foot__row foot__row--small">
       <p><span id="yr">2026</span> Carlos Morones</p>
       <p>Southern California and remote</p>

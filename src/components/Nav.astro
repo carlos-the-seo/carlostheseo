@@ -8,20 +8,20 @@ const navLinks = [
 const pathname = Astro.url.pathname;
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 border-b border-[#1e1e30] bg-[#08080f]/90 backdrop-blur-sm">
+<header class="fixed top-0 left-0 right-0 z-50 border-b border-[#262626] bg-[#0A0A0A]/90 backdrop-blur-sm">
   <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="/" class="text-white font-semibold text-lg tracking-tight hover:text-[#f97316] transition-colors">
-      Carlos<span class="text-[#f97316]">Morones</span>
+    <a href="/" class="block p-[7px] -m-[7px] hover:opacity-80 transition-opacity" aria-label="Carlos Morones, home">
+      <img src="/assets/cm-nav-lockup-light.svg" width="200" height="30" alt="Carlos Morones" class="block h-[26px] w-auto md:h-[30px]" />
     </a>
 
-    <nav class="hidden md:flex items-center gap-8">
+    <nav class="hidden md:flex items-center gap-8" aria-label="Main">
       {navLinks.map(({ label, href }) => (
         <a
           href={href}
-          class={`text-sm font-medium transition-colors ${
+          class={`text-[13px] font-medium uppercase tracking-[0.08em] transition-colors ${
             pathname === href
-              ? 'text-white'
-              : 'text-[#64748b] hover:text-white'
+              ? 'text-[#ECE8E1]'
+              : 'text-[#8A8A8A] hover:text-[#ECE8E1]'
           }`}
         >
           {label}
@@ -31,7 +31,7 @@ const pathname = Astro.url.pathname;
 
     <a
       href="/#contact"
-      class="hidden md:inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea6c0a] text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+      class="hidden md:inline-flex items-center gap-2 bg-[#ECE8E1] hover:bg-[#8A8A8A] text-[#0A0A0A] text-[13px] font-medium uppercase tracking-[0.06em] px-4 py-2 rounded-full transition-colors"
     >
       Work With Me
     </a>
@@ -39,25 +39,26 @@ const pathname = Astro.url.pathname;
     <!-- Mobile menu button -->
     <button
       id="mobile-menu-btn"
-      class="md:hidden text-[#64748b] hover:text-white transition-colors"
+      class="md:hidden text-[#8A8A8A] hover:text-[#ECE8E1] transition-colors p-2 -m-2"
       aria-label="Toggle menu"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
     >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="3" y1="6" x2="21" y2="6" />
-        <line x1="3" y1="12" x2="21" y2="12" />
-        <line x1="3" y1="18" x2="21" y2="18" />
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="3" y1="8" x2="21" y2="8" />
+        <line x1="3" y1="16" x2="21" y2="16" />
       </svg>
     </button>
   </div>
 
   <!-- Mobile nav -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-[#1e1e30] bg-[#08080f] px-6 py-4 flex flex-col gap-4">
+  <div id="mobile-menu" class="hidden md:hidden border-t border-[#262626] bg-[#0A0A0A] px-6 py-4 flex flex-col gap-4">
     {navLinks.map(({ label, href }) => (
-      <a href={href} class="text-sm font-medium text-[#64748b] hover:text-white transition-colors">
+      <a href={href} class="text-sm font-medium uppercase tracking-[0.08em] text-[#8A8A8A] hover:text-[#ECE8E1] transition-colors">
         {label}
       </a>
     ))}
-    <a href="/#contact" class="inline-flex justify-center bg-[#f97316] text-white text-sm font-semibold px-4 py-2 rounded-lg">
+    <a href="/#contact" class="inline-flex justify-center bg-[#ECE8E1] text-[#0A0A0A] text-sm font-medium uppercase tracking-[0.06em] px-4 py-2 rounded-full">
       Work With Me
     </a>
   </div>
@@ -66,5 +67,8 @@ const pathname = Astro.url.pathname;
 <script>
   const btn = document.getElementById('mobile-menu-btn');
   const menu = document.getElementById('mobile-menu');
-  btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
 </script>

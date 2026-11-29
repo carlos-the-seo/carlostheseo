@@ -10,6 +10,8 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     readingTime: z.string().optional(),
     draft: z.boolean().default(false),
+    // Optional social share image (1200x630). Leave empty to use /assets/og/blog/<slug>.jpg or the site default.
+    ogImage: z.string().optional(),
   }),
 });
 

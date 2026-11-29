@@ -52,6 +52,10 @@ content:
         label: Reading time
         type: string
         description: 'Optional, e.g. "8 min read"'
+      - name: ogImage
+        label: Social share image (optional)
+        type: image
+        description: "1200x630 JPG. Leave empty to use the auto-rendered card at /assets/og/blog/<slug>.jpg, or the site default if there isn't one."
       - name: draft
         label: Draft (hidden from the site)
         type: boolean
