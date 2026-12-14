@@ -1,0 +1,189 @@
+---
+// Shared template for the homepage rewrite and the 11 SEO landing pages (Dec 2026).
+// Veloz design system (/assets/site.v5.css + /assets/seo-pages.css), phase 1 nav and footer from nav.md.
+import SiteNav from './SiteNav.astro';
+import SiteFooter from './SiteFooter.astro';
+import BookingForm from './BookingForm.astro';
+import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from '../site.config';
+import { PREVIEW_NOINDEX } from '../config/preview';
+import { parseBody, formFor, type CtaRewrite } from '../lib/seoContent';
+
+const { page, path, isHome = false } = Astro.props;
+const d = page.data;
+const slug: string = isHome ? 'home' : page.id;
+const SITE = 'https://carlosmorones.com';
+const url = SITE + path;
+
+const rewrites: CtaRewrite[] = [];
+const { hero, sections } = parseBody(slug, page.rendered?.html ?? '', rewrites);
+if (rewrites.length) console.log('[cta-rewrites]', JSON.stringify(rewrites));
+
+const hasFormSection = sections.some((s) => s.kind === 'form');
+const form = formFor(isHome ? 'home' : slug);
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const person = {
+  '@type': 'Person',
+  '@id': SITE + '/#carlos',
+  name: 'Carlos Morones',
+  url: SITE + '/',
+  jobTitle: 'SEO Consultant',
+  email: 'mailto:seo@carlosmorones.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'Inland Empire', addressRegion: 'CA', addressCountry: 'US' },
+  sameAs: ['https://www.linkedin.com/in/carlos-morones/', 'https://www.instagram.com/carlostheseo/'],
+};
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': SITE + '/#business',
+  name: 'Carlos Morones',
+  url: SITE + '/',
+  email: 'mailto:seo@carlosmorones.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'Inland Empire', addressRegion: 'CA', addressCountry: 'US' },
+  areaServed: ['Riverside', 'Temecula', 'Murrieta', 'Menifee'].map((n) => ({ '@type': 'City', name: n })).concat([{ '@type': 'AdministrativeArea', name: 'Inland Empire, CA' }] as any),
+  founder: { '@id': SITE + '/#carlos' },
+};
+const webpage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: d.title,
+  description: d.description,
+  url,
+  isPartOf: { '@type': 'WebSite', name: 'Carlos Morones', url: SITE + '/' },
+  about: { '@id': SITE + '/#business' },
+};
+const crumbs = isHome ? null : {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: d.h1, item: url },
+  ],
+};
+const faq = d.faqJsonLd ? JSON.parse(d.faqJsonLd) : null;
+const ld = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
+const noindex = PREVIEW_NOINDEX || d.placeholder;
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{noindex && <meta name="robots" content="noindex, nofollow">}
+<title>{d.title}</title>
+<meta name="description" content={d.description}>
+<link rel="canonical" href={url}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:site_name" content="Carlos Morones">
+<meta property="og:title" content={d.title}>
+<meta property="og:description" content={d.description}>
+<meta property="og:image" content={DEFAULT_OG_IMAGE}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={DEFAULT_OG_IMAGE_ALT}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={d.title}>
+<meta name="twitter:description" content={d.description}>
+<meta name="twitter:image" content={DEFAULT_OG_IMAGE}>
+<meta name="twitter:image:alt" content={DEFAULT_OG_IMAGE_ALT}>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json" set:html={ld({ '@context': 'https://schema.org', ...person })} />
+<script type="application/ld+json" set:html={ld(business)} />
+<script type="application/ld+json" set:html={ld(webpage)} />
+{crumbs && <script type="application/ld+json" set:html={ld(crumbs)} />}
+{faq && <script type="application/ld+json" set:html={ld(faq)} />}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5BHLJGGER4"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5BHLJGGER4');
+</script>
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preload" href="/fonts/archivo-expanded-xb-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>html,body{background:#0A0A0A;color:#ECE8E1}body{margin:0;font-family:ui-monospace,Menlo,monospace}.cursor,.curtain,.grain{display:none}</style>
+<link rel="stylesheet" href="/assets/site.v5.css?v=7">
+<link rel="stylesheet" href="/assets/seo-pages.css?v=2">
+<script is:inline>(function(h){h.className='js';setTimeout(function(){if(!window.__cmReady){h.className='is-ready'}},3500)})(document.documentElement)</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><b>Open</b></span></div>
+
+<SiteNav />
+
+<main id="main" class="sp">
+{d.placeholder && <p class="sp__stub" role="note">Placeholder stub for {path}. Final copy not added yet.</p>}
+
+<section class="sp__hero" id="top">
+  <div class="wrap">
+    <h1 class="sp__h1">{d.h1}</h1>
+    <div class="sp__intro" set:html={hero.join('\n')} />
+  </div>
+</section>
+
+{sections.map((s, i) => (
+  s.kind === 'faq' ? (
+    <section class="sp__sec sp__faq">
+      <div class="wrap sp__grid">
+        <h2 class="sp__h2">{s.heading}</h2>
+        <div class="sp__faqlist">
+          {s.faq.map((f) => (
+            <details class="sp__qa">
+              <summary><h3 set:html={f.q} /></summary>
+              <div class="sp__answer" set:html={f.a} />
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'form' ? (
+    <section class="sp__sec sp__book" id="book-a-free-call">
+      <div class="wrap bk__grid">
+        <div class="bk__copy">
+          <h2 class="sp__h2">{s.heading}</h2>
+          <div class="sp__prose" set:html={s.blocks.join('\n')} />
+        </div>
+        <div class="bk__formwrap">
+          <BookingForm fields={form.fields} submitLabel={form.submitLabel} formId={`bk-${slug}`} />
+          {s.after.length > 0 && <div class="sp__prose bk__after" set:html={s.after.join('\n')} />}
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class={`sp__sec${i % 2 === 1 ? ' sp__sec--alt' : ''}`} id={/^about carlos$/i.test(s.heading) ? 'about-carlos' : s.headingHtml.match(/id="([^"]+)"/)?.[1]}>
+      <div class="wrap sp__grid">
+        <h2 class="sp__h2" set:html={s.headingHtml.replace(/^<h2[^>]*>|<\/h2>$/g, '')} />
+        <div class="sp__prose" set:html={s.blocks.join('\n')} />
+      </div>
+    </section>
+  )
+))}
+
+{!hasFormSection && (
+  <section class="sp__sec sp__book" id="book-a-free-call">
+    <div class="wrap bk__grid">
+      <div class="bk__copy">
+        <h2 class="sp__h2">Book a free call</h2>
+      </div>
+      <div class="bk__formwrap">
+        <BookingForm fields={form.fields} submitLabel={form.submitLabel} formId={`bk-${slug}`} />
+      </div>
+    </div>
+  </section>
+)}
+</main>
+
+<SiteFooter />
+
+<script src="/assets/site.v6.js?v=1" defer></script>
+</body>
+</html>

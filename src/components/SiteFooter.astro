@@ -1,0 +1,53 @@
+---
+// Phase 1 footer from SEO Writer nav.md, plus the location line "Inland Empire, CA".
+import { BOOKING_MODE, CALENDLY_URL } from '../config/booking';
+const calendly = BOOKING_MODE === 'calendly' && CALENDLY_URL ? CALENDLY_URL : undefined;
+const cols = [
+  { title: 'SEO', links: [
+    { label: 'SEO for Contractors', href: '/seo-for-contractors/' },
+    { label: 'Roofing SEO', href: '/roofing-seo/' },
+    { label: 'HVAC SEO', href: '/hvac-seo/' },
+    { label: 'Plumber SEO', href: '/plumber-seo/' },
+    { label: 'AI Search Visibility', href: '/ai-search-visibility/' },
+  ] },
+  { title: 'Areas', links: [
+    { label: 'Inland Empire', href: '/seo-inland-empire/' },
+    { label: 'Riverside', href: '/seo-consultant-riverside/' },
+    { label: 'Murrieta, Temecula and Menifee', href: '/seo-temecula-murrieta-menifee/' },
+  ] },
+  { title: 'AI Consulting', links: [
+    { label: 'AI Automation', href: '/ai-automation/' },
+    { label: 'AI Consulting for Small Business', href: '/ai-consulting-small-business/' },
+  ] },
+  { title: 'Get started', links: [
+    { label: 'Free SEO Audit', href: '/free-seo-audit/' },
+    { label: 'Book a free call', href: '/free-seo-audit/#book-a-free-call', booking: true },
+  ] },
+];
+const year = new Date().getFullYear();
+---
+<footer class="foot sf">
+  <div class="wrap">
+    <div class="sf__grid">
+      <div class="sf__brand">
+        <a href="/" aria-label="Carlos Morones, home"><img src="/assets/cm-nav-lockup-light.svg" width="200" height="30" alt="Carlos Morones" loading="lazy"></a>
+        <p>Inland Empire, CA</p>
+      </div>
+      {cols.map((c) => (
+        <nav class="sf__col" aria-label={c.title}>
+          <p class="sf__h">{c.title}</p>
+          <ul>
+            {c.links.map((l: any) => (
+              <li><a href={l.href} data-booking-link={l.booking ? '' : undefined} data-calendly={l.booking ? calendly : undefined}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <img class="foot__word" src="/assets/cm-footer-wordmark-light.svg" width="1479" height="152" alt="" aria-hidden="true" loading="lazy">
+    <div class="foot__row foot__row--small">
+      <p>{year} Carlos Morones</p>
+      <a href="/" class="link">Home</a>
+    </div>
+  </div>
+</footer>

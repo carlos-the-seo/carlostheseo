@@ -1,0 +1,100 @@
+---
+// Booking / audit form used at #book-a-free-call. Field lists come from the SEO Writer copy.
+// Destination is controlled by src/config/booking.ts.
+import { BOOKING_MODE, EMAIL_ENDPOINT, FORM_MODE_WHEN_CALENDLY, PREVIEW_NOTICE, THANK_YOU_PATH } from '../config/booking';
+
+interface Field { name: string; label: string; type?: string; required?: boolean; textarea?: boolean }
+interface Props { fields: Field[]; submitLabel: string; formId: string }
+const { fields, submitLabel, formId } = Astro.props;
+const formMode = BOOKING_MODE === 'calendly' ? FORM_MODE_WHEN_CALENDLY : BOOKING_MODE;
+---
+<form
+  class="form bk__form"
+  data-booking-form
+  data-form-mode={formMode}
+  data-endpoint={EMAIL_ENDPOINT}
+  data-thanks={THANK_YOU_PATH}
+  data-notice={PREVIEW_NOTICE}
+  data-form-id={formId}
+  novalidate
+>
+  {fields.map((f) => (
+    <div class="field">
+      {f.textarea ? (
+        <textarea id={`${formId}-${f.name}`} name={f.name} rows="3" placeholder=" " required={f.required}></textarea>
+      ) : (
+        <input id={`${formId}-${f.name}`} name={f.name} type={f.type ?? 'text'} placeholder=" " required={f.required} autocomplete={f.name === 'email' ? 'email' : f.name === 'name' ? 'name' : undefined} />
+      )}
+      <label for={`${formId}-${f.name}`}>{f.label}</label>
+    </div>
+  ))}
+  <button type="submit" class="btn btn--accent btn--block"><span>{submitLabel}</span></button>
+  <p class="form__note bk__status" data-booking-status role="status" aria-live="polite" hidden></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-booking-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('[data-booking-status]');
+      let ok = true;
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]').forEach((f) => {
+        const bad = !f.value.trim() || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()));
+        f.closest('.field')?.classList.toggle('is-error', bad);
+        if (bad && ok) f.focus();
+        if (bad) ok = false;
+      });
+      if (!ok || !status) return;
+
+      const mode = form.dataset.formMode;
+      if (mode !== 'email') {
+        status.textContent = form.dataset.notice ?? '';
+        status.hidden = false;
+        return;
+      }
+
+      // Email mode: map this form's fields onto the existing /api/contact payload.
+      const data = new FormData(form);
+      const get = (k: string) => String(data.get(k) ?? '').trim();
+      const labels: Record<string, string> = {};
+      form.querySelectorAll<HTMLElement>('.field').forEach((w) => {
+        const input = w.querySelector<HTMLInputElement>('input,textarea');
+        const label = w.querySelector('label');
+        if (input && label) labels[input.name] = label.textContent ?? input.name;
+      });
+      const extra = Object.keys(labels)
+        .filter((k) => !['name', 'business_name', 'email', 'website'].includes(k) && get(k))
+        .map((k) => `${labels[k]}: ${get(k)}`);
+      const payload = {
+        name: get('name') || get('business_name'),
+        email: get('email'),
+        website: get('website'),
+        service: form.dataset.formId ?? '',
+        message: extra.join('\n') || '(no details)',
+      };
+      const btn = form.querySelector('button');
+      if (btn) btn.disabled = true;
+      try {
+        const r = await fetch(form.dataset.endpoint ?? '/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!r.ok) throw new Error('send failed');
+        window.location.href = form.dataset.thanks ?? '/thank-you/';
+      } catch {
+        status.textContent = 'Something went wrong. Please email seo@carlosmorones.com.';
+        status.hidden = false;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  });
+
+  // Calendly mode: booking links open the calendar instead of jumping to the form.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-booking-link][data-calendly]').forEach((a) => {
+    a.href = a.dataset.calendly!;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+</script>
