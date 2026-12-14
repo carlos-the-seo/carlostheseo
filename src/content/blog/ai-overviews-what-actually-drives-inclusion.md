@@ -1,12 +1,12 @@
 ---
 title: "AI Overviews: What Actually Drives Inclusion (Based on Real Client Data)"
-description: "After tracking AI Overview appearances across 24 clients, here's what the data shows about what gets you cited — and what doesn't matter as much as people think."
+description: "After tracking AI Overview appearances across client accounts, here's what the data shows about what gets you cited — and what doesn't matter as much as people think."
 date: 2026-04-15
 tags: ["AI SEO", "Content"]
 readingTime: "10 min read"
 ---
 
-Everybody has a theory about AI Overviews. Most of them are based on one or two data points and a lot of speculation. I've been tracking AI Overview appearances across 24 active client accounts since the feature rolled out broadly, and the patterns are clearer than most people think.
+Everybody has a theory about AI Overviews. Most of them are based on one or two data points and a lot of speculation. I've been tracking AI Overview appearances across active client accounts since the feature rolled out broadly, and the patterns are clearer than most people think.
 
 Here's what the data actually shows.
 

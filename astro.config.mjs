@@ -23,6 +23,7 @@ export default defineConfig({
     '/contact': { status: 301, destination: '/#contact' },
     '/tools': { status: 301, destination: '/#systems' },
     '/case-studies': { status: 301, destination: '/#systems' },
+    '/blog/how-i-monitor-24-seo-clients-daily': { status: 301, destination: '/blog/how-i-monitor-seo-clients-daily/' },
   },
   integrations: [react(), sitemap({ filter: (page) => !page.includes('/thank-you') })],
 
