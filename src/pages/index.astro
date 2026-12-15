@@ -1,10 +1,9 @@
 ---
-// Nov 2026 redesign. Standalone page (own CSS/JS in /public/assets), not wrapped in Layout.
-import home from '../home/home.html?raw';
-import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from '../site.config';
-const doc = home
-  .replace(/^<!doctype html>\s*/i, '')
-  .replaceAll('__DEFAULT_OG_IMAGE_ALT__', DEFAULT_OG_IMAGE_ALT)
-  .replaceAll('__DEFAULT_OG_IMAGE__', DEFAULT_OG_IMAGE);
+// Homepage. Phase 1 rewrite (Dec 2026) renders the SEO Writer copy in src/content/home/home.md
+// through the shared SEO page template. The previous homepage is kept, unrouted, in src/home/home.html.
+import SeoLanding from '../components/SeoLanding.astro';
+import { getEntry } from 'astro:content';
+const page = await getEntry('homePage', 'home');
+if (!page) throw new Error('Missing src/content/home/home.md');
 ---
-<Fragment set:html={doc} />
+<SeoLanding page={page} path="/" isHome />

@@ -1,0 +1,63 @@
+---
+// Phase 1 header from SEO Writer nav.md: Home, SEO (dropdown), AI Consulting, Free SEO Audit, Book a free call.
+import { BOOKING_MODE, CALENDLY_URL } from '../config/booking';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const seoLinks = [
+  { label: 'SEO for Contractors', href: '/seo-for-contractors/' },
+  { label: 'Roofing SEO', href: '/roofing-seo/' },
+  { label: 'HVAC SEO', href: '/hvac-seo/' },
+  { label: 'Plumber SEO', href: '/plumber-seo/' },
+  { label: 'Inland Empire', href: '/seo-inland-empire/' },
+  { label: 'Riverside', href: '/seo-consultant-riverside/' },
+  { label: 'Murrieta, Temecula and Menifee', href: '/seo-temecula-murrieta-menifee/' },
+  { label: 'AI Search Visibility', href: '/ai-search-visibility/' },
+];
+const seoCurrent = seoLinks.some((l) => l.href === path);
+const cur = (href: string) => (href === path ? 'page' : undefined);
+const calendly = BOOKING_MODE === 'calendly' && CALENDLY_URL ? CALENDLY_URL : undefined;
+---
+<header class="nav">
+  <div class="nav__in">
+    <a href="/" class="brand" aria-label="Carlos Morones, home">
+      <img class="brand__mark" src="/assets/cm-nav-tile-38.svg" width="38" height="38" alt="">
+      <span class="brand__name">Carlos Morones</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="/" aria-current={cur('/')}><span>Home</span></a>
+      <div class="nav__drop">
+        <button type="button" class="nav__dropbtn" aria-expanded="false" aria-controls="seo-menu" aria-current={seoCurrent ? 'true' : undefined}><span>SEO</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav__dropmenu" id="seo-menu">
+          {seoLinks.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
+        </div>
+      </div>
+      <a href="/ai-automation/" aria-current={cur('/ai-automation/')}><span>AI Consulting</span></a>
+      <a href="/free-seo-audit/" aria-current={cur('/free-seo-audit/')}><span>Free SEO Audit</span></a>
+    </nav>
+    <a href="/free-seo-audit/#book-a-free-call" class="btn btn--accent btn--sm nav__cta" data-booking-link data-calendly={calendly}><span>Book a free call</span></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <a href="/" aria-current={cur('/')}>Home</a>
+    <p class="menu__group">SEO</p>
+    <div class="menu__sub">
+      {seoLinks.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
+    </div>
+    <a href="/ai-automation/" aria-current={cur('/ai-automation/')}>AI Consulting</a>
+    <a href="/free-seo-audit/" aria-current={cur('/free-seo-audit/')}>Free SEO Audit</a>
+    <a href="/free-seo-audit/#book-a-free-call" class="btn btn--accent menu__cta" data-booking-link data-calendly={calendly}><span>Book a free call</span></a>
+  </div>
+</header>
+
+<script>
+  const drop = document.querySelector<HTMLElement>('.nav__drop');
+  const dropBtn = drop?.querySelector<HTMLButtonElement>('.nav__dropbtn');
+  if (drop && dropBtn) {
+    const set = (open: boolean) => { dropBtn.setAttribute('aria-expanded', String(open)); drop.classList.toggle('is-open', open); };
+    dropBtn.addEventListener('click', () => set(dropBtn.getAttribute('aria-expanded') !== 'true'));
+    drop.addEventListener('mouseenter', () => set(true));
+    drop.addEventListener('mouseleave', () => set(false));
+    drop.addEventListener('focusout', (e) => { if (!drop.contains(e.relatedTarget as Node)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    document.addEventListener('click', (e) => { if (!drop.contains(e.target as Node)) set(false); });
+  }
+</script>

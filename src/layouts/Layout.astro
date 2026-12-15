@@ -1,8 +1,9 @@
 ---
 import '../styles/global.css';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from '../site.config';
+import { PREVIEW_NOINDEX } from '../config/preview';
 
 interface Props {
   title: string;
@@ -27,6 +28,7 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://carlosmorones.com');
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    {PREVIEW_NOINDEX && <meta name="robots" content="noindex, nofollow" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -68,12 +70,15 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://carlosmorones.com');
       gtag('config', 'G-5BHLJGGER4');
     </script>
   
-</head>
+    <link rel="stylesheet" href="/assets/site.v5.css?v=7" />
+    <link rel="stylesheet" href="/assets/seo-pages.css?v=2" />
+  </head>
   <body class="min-h-screen flex flex-col antialiased bg-[#0A0A0A] text-[#ECE8E1]">
-    <Nav />
+    <SiteNav />
     <main class="flex-1">
       <slot />
     </main>
-    <Footer />
+    <SiteFooter />
+    <script src="/assets/site.v6.js?v=1" defer></script>
   </body>
 </html>

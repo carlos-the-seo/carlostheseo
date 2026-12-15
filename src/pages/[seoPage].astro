@@ -1,0 +1,12 @@
+---
+// SEO landing pages (Dec 2026). One route per Markdown file in src/content/seo-pages/.
+import SeoLanding from '../components/SeoLanding.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('seoPages');
+  return pages.map((page) => ({ params: { seoPage: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<SeoLanding page={page} path={`/${page.id}/`} />
