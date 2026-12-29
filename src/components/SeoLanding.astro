@@ -6,6 +6,7 @@ import SiteFooter from './SiteFooter.astro';
 import BookingForm from './BookingForm.astro';
 import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from '../site.config';
 import { PREVIEW_NOINDEX } from '../config/preview';
+import { HELD_PAGES } from '../config/held';
 import { parseBody, formFor, type CtaRewrite } from '../lib/seoContent';
 
 const { page, path, isHome = false } = Astro.props;
@@ -30,7 +31,7 @@ const person = {
   url: SITE + '/',
   jobTitle: 'SEO Consultant',
   email: 'mailto:seo@carlosmorones.com',
-  address: { '@type': 'PostalAddress', addressLocality: 'Inland Empire', addressRegion: 'CA', addressCountry: 'US' },
+  areaServed: ['Inland Empire, CA', 'Riverside County, CA'],
   sameAs: ['https://www.linkedin.com/in/carlos-morones/', 'https://www.instagram.com/carlostheseo/'],
 };
 const business = {
@@ -40,8 +41,7 @@ const business = {
   name: 'Carlos Morones',
   url: SITE + '/',
   email: 'mailto:seo@carlosmorones.com',
-  address: { '@type': 'PostalAddress', addressLocality: 'Inland Empire', addressRegion: 'CA', addressCountry: 'US' },
-  areaServed: ['Riverside', 'Temecula', 'Murrieta', 'Menifee'].map((n) => ({ '@type': 'City', name: n })).concat([{ '@type': 'AdministrativeArea', name: 'Inland Empire, CA' }] as any),
+  areaServed: ['Riverside', 'Murrieta', 'Temecula', 'Menifee'].map((n) => ({ '@type': 'City', name: n })).concat([{ '@type': 'AdministrativeArea', name: 'Inland Empire, CA' }, { '@type': 'AdministrativeArea', name: 'Riverside County, CA' }] as any),
   founder: { '@id': SITE + '/#carlos' },
 };
 const webpage = {
@@ -63,7 +63,7 @@ const crumbs = isHome ? null : {
 };
 const faq = d.faqJsonLd ? JSON.parse(d.faqJsonLd) : null;
 const ld = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
-const noindex = PREVIEW_NOINDEX || d.placeholder;
+const noindex = PREVIEW_NOINDEX || d.placeholder || (!isHome && HELD_PAGES.includes(page.id));
 ---
 <!doctype html>
 <html lang="en" class="no-js">
@@ -185,5 +185,19 @@ const noindex = PREVIEW_NOINDEX || d.placeholder;
 <SiteFooter />
 
 <script src="/assets/site.v6.js?v=1" defer></script>
+{isHome && <script is:inline>
+(function () {
+  var map = { '#about': '#about-carlos', '#services': '#what-does-an-seo-consultant-do-for-my-business', '#contact': '#book-a-free-call' };
+  function go() {
+    var target = map[window.location.hash];
+    if (target) {
+      var el = document.querySelector(target);
+      if (el) el.scrollIntoView();
+    }
+  }
+  window.addEventListener('load', go);
+  window.addEventListener('hashchange', go);
+})();
+</script>}
 </body>
 </html>

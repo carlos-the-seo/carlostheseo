@@ -1,6 +1,8 @@
-# SEO pages (Dec 2026), preview branch seo-pages-dec
+# SEO pages (Dec 2026)
 
-PREVIEW ONLY. Do not merge to main until Carlos gives the go.
+Carlos approved the Dec 29, 2026 launch of the homepage, /free-seo-audit/, /seo-consultant-riverside/,
+/seo-temecula-murrieta-menifee/ and /seo-inland-empire/. The other seven pages are held in
+src/config/held.ts and astro.config.mjs: noindex, unlinked and excluded from the sitemap.
 
 ## Where the copy lives
 
@@ -41,3 +43,7 @@ get the /free-seo-audit/ field list, under the heading "Book a free call".
 
 `src/home/home.html` is the previous homepage. It is no longer routed but kept for reference.
 The partials in `src/partials/` and `src/lib/velozChrome.ts` were an earlier prep step and are unused.
+
+## Production
+
+PREVIEW_NOINDEX is false and BOOKING_MODE is email. Cloudflare Workers Builds deploys merges to main.

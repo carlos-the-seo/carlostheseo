@@ -1,10 +1,10 @@
 // ============================================================================
 // BOOKING / FORM DESTINATION SWITCH  (one place to change)
 // ============================================================================
-// Where the "Book a free call" forms and buttons send people is NOT decided yet
-// (Calendly or email). Change BOOKING_MODE below when Carlos decides.
+// Production forms send email through /api/contact.
+// Change BOOKING_MODE below if the destination changes.
 //
-//   'preview'  (current) Nothing is sent anywhere. Forms check the required fields and
+//   'preview'  Nothing is sent anywhere. Forms check the required fields and
 //              show PREVIEW_NOTICE. Safe for the preview.
 //   'email'    Forms POST to EMAIL_ENDPOINT, the site's existing /api/contact handler,
 //              which emails seo@carlosmorones.com through Resend. Extra fields (trade,
@@ -18,7 +18,7 @@
 
 export type BookingMode = 'preview' | 'email' | 'calendly';
 
-export const BOOKING_MODE: BookingMode = 'preview';
+export const BOOKING_MODE: BookingMode = 'email';
 
 export const EMAIL_ENDPOINT = '/api/contact';
 

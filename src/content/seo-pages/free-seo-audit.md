@@ -68,9 +68,9 @@ A written review of your site's top SEO issues and quick wins. It tells you what
 
 ## Who is the free SEO audit for?
 
-Contractors and local service businesses in Riverside, Temecula, Murrieta and Menifee. The audit follows the same basics I cover in [local SEO for contractors](/seo-for-contractors/).
+Contractors and local service businesses in Riverside, Temecula, Murrieta and Menifee.
 
-Pick your trade in the form and I'll check what matters for it. Roofers can read [SEO for roofers](/roofing-seo/), HVAC owners [SEO for HVAC companies](/hvac-seo/) and plumbers [SEO for plumbers](/plumber-seo/). Not sure you're in my area? See [where I work in the Inland Empire](/seo-inland-empire/).
+Enter your trade in the form and I'll check what matters for it. This includes roofing, HVAC and plumbing. Not sure you're in my area? See [where I work in the Inland Empire](/seo-inland-empire/).
 
 ## Is the SEO audit really free?
 
@@ -84,7 +84,7 @@ A free checker scores your pages against a fixed list of rules. It can't tell yo
 
 A person can sort that out. I look at your site the way a homeowner in your city would. Then I tell you what to fix first and what to skip.
 
-Also want to know whether your business shows up in AI answers? Ask for the [free AI visibility check](/ai-search-visibility/#free-ai-visibility-check).
+Also want to know whether your business shows up in AI answers? Mention it in the notes of the form.
 
 ## Book a free call {#book-a-free-call}
 
@@ -99,7 +99,7 @@ Tell me where to look. Fill this in and I'll book your call. Your written audit 
 
 **Book a free call**
 
-I'm Carlos Morones, a solo SEO consultant in the Inland Empire, CA.
+I'm Carlos Morones, a solo SEO consultant serving the Inland Empire and Riverside County.
 
 ## Frequently asked questions
 

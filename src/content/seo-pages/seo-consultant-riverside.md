@@ -37,7 +37,7 @@ faqJsonLd: |
         "name": "Do you work with businesses in nearby cities?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. I also serve Temecula, Murrieta and Menifee. See my page for an Inland Empire SEO consultant."
+          "text": "Yes. I also serve Murrieta, Temecula and Menifee. See my page for an Inland Empire SEO consultant."
         }
       },
       {
@@ -52,13 +52,13 @@ faqJsonLd: |
   }
 ---
 
-Carlos Morones is an independent SEO consultant serving Riverside, California. He works directly with business owners, with no account managers, to improve Google Business Profile rankings, service pages and reviews. Based in the Inland Empire, he offers a free audit.
+Carlos Morones is an independent SEO consultant serving Riverside, California. He works directly with business owners, with no account managers, to improve Google Business Profile rankings, service pages and reviews. He serves the Inland Empire and Riverside County and offers a free audit.
 
 [Book a free call](/free-seo-audit/#book-a-free-call)
 
 ## Who is the SEO consultant for Riverside businesses?
 
-I'm Carlos Morones, based in the Inland Empire, CA. Riverside is one of the areas I serve.
+I'm Carlos Morones, a solo SEO consultant serving the Inland Empire and Riverside County.
 
 ## Should a Riverside business hire an SEO consultant or an agency?
 
@@ -75,7 +75,7 @@ Pick a consultant if you want SEO done by one person you can call. Pick an agenc
 
 ## What does an SEO consultant do for a Riverside business?
 
-Fix what's keeping you out of the map and search results, then track whether calls go up. That means your Business Profile, your service pages, your reviews and your tracking. I go through each one on [local SEO for contractors](/seo-for-contractors/).
+Fix what's keeping you out of the map and search results, then track whether calls go up. That means your Business Profile, your service pages, your reviews and your tracking.
 
 ## What does SEO look like for Riverside's local search?
 
@@ -122,7 +122,7 @@ Not always. A consultant gives you direct access to the person doing the work. A
 
 ### Do you work with businesses in nearby cities?
 
-Yes. I also serve Temecula, Murrieta and Menifee. See my page for an [Inland Empire SEO consultant](/seo-inland-empire/).
+Yes. I also serve Murrieta, Temecula and Menifee. See my page for an [Inland Empire SEO consultant](/seo-inland-empire/).
 
 ### Can ChatGPT replace an SEO consultant?
 

@@ -23,18 +23,21 @@ const seoStubPaths = readdirSync(new URL('./src/content/seo-pages/', import.meta
   .map((f) => '/' + f.replace(/\.md$/, '') + '/');
 
 // https://astro.build/config
+// Pages held back from this launch: noindex, unlinked and excluded from the sitemap (see src/config/held.ts).
+const heldPaths = ['/seo-for-contractors/', '/roofing-seo/', '/hvac-seo/', '/plumber-seo/', '/ai-search-visibility/', '/ai-automation/', '/ai-consulting-small-business/'];
+
 export default defineConfig({
   site: 'https://carlosmorones.com',
   trailingSlash: 'ignore',
   redirects: {
-    '/about': { status: 301, destination: '/#about' },
-    '/services': { status: 301, destination: '/#services' },
-    '/contact': { status: 301, destination: '/#contact' },
-    '/tools': { status: 301, destination: '/#systems' },
+    '/about': { status: 301, destination: '/#about-carlos' },
+    '/services': { status: 301, destination: '/#what-does-an-seo-consultant-do-for-my-business' },
+    '/contact': { status: 301, destination: '/#book-a-free-call' },
+    '/tools': { status: 301, destination: '/' },
     '/case-studies': { status: 301, destination: '/' },
     '/blog/how-i-monitor-24-seo-clients-daily': { status: 301, destination: '/blog/how-i-monitor-seo-clients-daily/' },
   },
-  integrations: [react(), sitemap({ filter: (page) => !page.includes('/thank-you') && !seoStubPaths.includes(new URL(page).pathname.replace(/\/?$/, '/')) })],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/thank-you') && ![...seoStubPaths, ...heldPaths].includes(new URL(page).pathname.replace(/\/?$/, '/')) })],
 
   vite: {
     plugins: [tailwindcss()],

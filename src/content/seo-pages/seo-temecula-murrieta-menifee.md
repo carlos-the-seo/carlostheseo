@@ -28,13 +28,13 @@ faqJsonLd: |
   }
 ---
 
-Carlos Morones is an independent SEO consultant serving Murrieta, Temecula and Menifee from the Inland Empire, CA. He helps local service businesses win more calls from Google Maps, local search and AI answers. He works one-on-one and offers a free audit.
+Carlos Morones is a solo SEO consultant serving the Inland Empire and Riverside County, including Murrieta, Temecula and Menifee. He helps local service businesses win more calls from Google Maps, local search and AI answers. He works one-on-one and offers a free audit.
 
 [Book a free call](/free-seo-audit/#book-a-free-call)
 
 ## Who is the SEO consultant serving Murrieta, Temecula and Menifee?
 
-I'm Carlos Morones. I work alone, based in the Inland Empire, CA. Southwest Riverside County is part of the region I cover on my [Inland Empire SEO](/seo-inland-empire/) page.
+I'm Carlos Morones, a solo SEO consultant serving the Inland Empire and Riverside County. Southwest Riverside County is part of the region I cover on my [Inland Empire SEO](/seo-inland-empire/) page.
 
 ## What does SEO for a Murrieta business look like?
 
@@ -60,7 +60,7 @@ One Business Profile, with an honest service area. Google says the whole area sh
 
 You won't win the map everywhere. Your pin can't be in three cities at once. What you can do is build strong pages for the work you do in each one, and earn reviews from customers there.
 
-I won't build three near-identical city pages. Google treats that as [doorway abuse](https://developers.google.com/search/docs/essentials/spam-policies). Riverside is a different market with its own page: [SEO consultant in Riverside](/seo-consultant-riverside/). What the work includes is on [local SEO for contractors](/seo-for-contractors/).
+I won't build three near-identical city pages. Google treats that as [doorway abuse](https://developers.google.com/search/docs/essentials/spam-policies). Riverside is a different market with its own page: [SEO consultant in Riverside](/seo-consultant-riverside/). You can read about [what my SEO work includes](/).
 
 ## What does it cost?
 

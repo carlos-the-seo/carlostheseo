@@ -12,9 +12,10 @@ const formMode = BOOKING_MODE === 'calendly' ? FORM_MODE_WHEN_CALENDLY : BOOKING
   class="form bk__form"
   data-booking-form
   data-form-mode={formMode}
+  method="post"
   data-endpoint={EMAIL_ENDPOINT}
   data-thanks={THANK_YOU_PATH}
-  data-notice={PREVIEW_NOTICE}
+  data-notice={formMode === 'preview' ? PREVIEW_NOTICE : undefined}
   data-form-id={formId}
   novalidate
 >
@@ -29,6 +30,7 @@ const formMode = BOOKING_MODE === 'calendly' ? FORM_MODE_WHEN_CALENDLY : BOOKING
     </div>
   ))}
   <button type="submit" class="btn btn--accent btn--block"><span>{submitLabel}</span></button>
+  <noscript><p class="form__note">Please email <a href="mailto:seo@carlosmorones.com">seo@carlosmorones.com</a> to book a call.</p></noscript>
   <p class="form__note bk__status" data-booking-status role="status" aria-live="polite" hidden></p>
 </form>
 

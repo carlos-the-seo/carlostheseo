@@ -3,21 +3,10 @@
 import { BOOKING_MODE, CALENDLY_URL } from '../config/booking';
 const calendly = BOOKING_MODE === 'calendly' && CALENDLY_URL ? CALENDLY_URL : undefined;
 const cols = [
-  { title: 'SEO', links: [
-    { label: 'SEO for Contractors', href: '/seo-for-contractors/' },
-    { label: 'Roofing SEO', href: '/roofing-seo/' },
-    { label: 'HVAC SEO', href: '/hvac-seo/' },
-    { label: 'Plumber SEO', href: '/plumber-seo/' },
-    { label: 'AI Search Visibility', href: '/ai-search-visibility/' },
-  ] },
-  { title: 'Areas', links: [
+  { title: 'SEO by area', links: [
     { label: 'Inland Empire', href: '/seo-inland-empire/' },
     { label: 'Riverside', href: '/seo-consultant-riverside/' },
     { label: 'Murrieta, Temecula and Menifee', href: '/seo-temecula-murrieta-menifee/' },
-  ] },
-  { title: 'AI Consulting', links: [
-    { label: 'AI Automation', href: '/ai-automation/' },
-    { label: 'AI Consulting for Small Business', href: '/ai-consulting-small-business/' },
   ] },
   { title: 'Get started', links: [
     { label: 'Free SEO Audit', href: '/free-seo-audit/' },
@@ -31,7 +20,7 @@ const year = new Date().getFullYear();
     <div class="sf__grid">
       <div class="sf__brand">
         <a href="/" aria-label="Carlos Morones, home"><img src="/assets/cm-nav-lockup-light.svg" width="200" height="30" alt="Carlos Morones" loading="lazy"></a>
-        <p>Inland Empire, CA</p>
+        <p>Solo SEO consultant serving the Inland Empire and Riverside County</p>
       </div>
       {cols.map((c) => (
         <nav class="sf__col" aria-label={c.title}>

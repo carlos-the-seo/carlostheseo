@@ -1,6 +1,6 @@
 ---
 title: "Local SEO Consultant for Contractors | Carlos Morones"
-description: "Carlos Morones is a solo local SEO consultant in the Inland Empire, CA helping contractors get more calls from Google. Book a free call."
+description: "Carlos Morones is a solo local SEO consultant serving the Inland Empire and Riverside County. He helps contractors get more calls from Google."
 h1: "Local SEO for Inland Empire contractors"
 placeholder: false
 faqJsonLd: |
@@ -26,10 +26,10 @@ faqJsonLd: |
       },
       {
         "@type": "Question",
-        "name": "Where are you based and which areas do you serve?",
+        "name": "Which areas do you serve?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "I'm based in the Inland Empire, CA. I serve Riverside, Temecula, Murrieta and Menifee."
+          "text": "I serve the Inland Empire and Riverside County, including Riverside, Murrieta, Temecula and Menifee."
         }
       },
       {
@@ -44,7 +44,7 @@ faqJsonLd: |
   }
 ---
 
-Carlos Morones is a solo SEO consultant in the Inland Empire, CA, helping contractors and local service businesses get more calls from Google and AI answers. He handles Google Business Profile, local rankings, service pages and reporting himself. The first step is a free audit.
+Carlos Morones is a solo SEO consultant serving the Inland Empire and Riverside County, helping contractors and local service businesses get more calls from Google and AI answers. He handles Google Business Profile, local rankings, service pages and reporting himself. The first step is a free audit.
 
 [Book a free call](/free-seo-audit/#book-a-free-call) or [Request a quote](/free-seo-audit/#book-a-free-call)
 
@@ -57,27 +57,21 @@ I get your business in front of people searching for what you do, where you do i
 - **Reviews.** A simple habit for asking every customer, and replying to every review.
 - **Reporting.** Calls, forms and the searches behind them, in plain numbers.
 
-How it all fits together for a contractor: [local SEO for contractors](/seo-for-contractors/).
-
 ## Who do I work with?
 
-Mostly home-service contractors. Each trade has its own page.
-
-- [SEO for roofers](/roofing-seo/)
-- [SEO for HVAC companies](/hvac-seo/)
-- [SEO for plumbers](/plumber-seo/)
+Mostly home-service contractors, including roofers, HVAC companies and plumbers.
 
 ## Where do I work?
 
-I'm based in the Inland Empire, CA and serve Riverside, Temecula, Murrieta and Menifee. See the [Inland Empire](/seo-inland-empire/), [Riverside](/seo-consultant-riverside/) and [Murrieta, Temecula and Menifee](/seo-temecula-murrieta-menifee/) pages.
+I serve the Inland Empire and Riverside County, including Riverside, Murrieta, Temecula and Menifee. See the [Inland Empire](/seo-inland-empire/), [Riverside](/seo-consultant-riverside/) and [Murrieta, Temecula and Menifee](/seo-temecula-murrieta-menifee/) pages.
 
 ## What about AI search?
 
-Some customers ask AI tools, like Google's AI Overviews, who to call. I help your business get named in those answers, as part of SEO. See [AI search visibility](/ai-search-visibility/).
+Some customers ask AI tools, like Google's AI Overviews, who to call. I help your business get named in those answers, as part of SEO.
 
 ## What about AI for my business?
 
-I'm self-taught, and I build AI agent systems for my own businesses. I use that experience to help small businesses follow up with leads faster, book appointments and ask for reviews. See [AI automation](/ai-automation/).
+I'm self-taught, and I build AI agent systems for my own businesses. I use that experience to help small businesses follow up with leads faster, book appointments and ask for reviews.
 
 ## What does SEO cost?
 
@@ -85,7 +79,7 @@ I quote each business after a free call. [Request a quote](/free-seo-audit/#book
 
 ## About Carlos
 
-I'm Carlos Morones. I'm based in the Inland Empire, CA, and I do the work myself.
+I'm Carlos Morones, a solo SEO consultant serving the Inland Empire and Riverside County. I do the work myself.
 
 [Book a free call](/free-seo-audit/#book-a-free-call)
 
@@ -99,9 +93,9 @@ Finds what's keeping your business out of Google's map and search results, fixes
 
 I quote after a free call.
 
-### Where are you based and which areas do you serve?
+### Which areas do you serve?
 
-I'm based in the Inland Empire, CA. I serve Riverside, Temecula, Murrieta and Menifee.
+I serve the Inland Empire and Riverside County, including Riverside, Murrieta, Temecula and Menifee.
 
 ### What is the first step?
 

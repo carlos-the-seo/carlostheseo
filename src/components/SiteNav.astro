@@ -3,14 +3,9 @@
 import { BOOKING_MODE, CALENDLY_URL } from '../config/booking';
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const seoLinks = [
-  { label: 'SEO for Contractors', href: '/seo-for-contractors/' },
-  { label: 'Roofing SEO', href: '/roofing-seo/' },
-  { label: 'HVAC SEO', href: '/hvac-seo/' },
-  { label: 'Plumber SEO', href: '/plumber-seo/' },
   { label: 'Inland Empire', href: '/seo-inland-empire/' },
   { label: 'Riverside', href: '/seo-consultant-riverside/' },
   { label: 'Murrieta, Temecula and Menifee', href: '/seo-temecula-murrieta-menifee/' },
-  { label: 'AI Search Visibility', href: '/ai-search-visibility/' },
 ];
 const seoCurrent = seoLinks.some((l) => l.href === path);
 const cur = (href: string) => (href === path ? 'page' : undefined);
@@ -30,7 +25,6 @@ const calendly = BOOKING_MODE === 'calendly' && CALENDLY_URL ? CALENDLY_URL : un
           {seoLinks.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
         </div>
       </div>
-      <a href="/ai-automation/" aria-current={cur('/ai-automation/')}><span>AI Consulting</span></a>
       <a href="/free-seo-audit/" aria-current={cur('/free-seo-audit/')}><span>Free SEO Audit</span></a>
     </nav>
     <a href="/free-seo-audit/#book-a-free-call" class="btn btn--accent btn--sm nav__cta" data-booking-link data-calendly={calendly}><span>Book a free call</span></a>
@@ -42,7 +36,6 @@ const calendly = BOOKING_MODE === 'calendly' && CALENDLY_URL ? CALENDLY_URL : un
     <div class="menu__sub">
       {seoLinks.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
     </div>
-    <a href="/ai-automation/" aria-current={cur('/ai-automation/')}>AI Consulting</a>
     <a href="/free-seo-audit/" aria-current={cur('/free-seo-audit/')}>Free SEO Audit</a>
     <a href="/free-seo-audit/#book-a-free-call" class="btn btn--accent menu__cta" data-booking-link data-calendly={calendly}><span>Book a free call</span></a>
   </div>
